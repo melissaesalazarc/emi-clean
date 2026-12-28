@@ -4,10 +4,11 @@ import Cabecera from '../components/Cabecera';
 import { categorias, productos } from '../data/productosData';
 import { useCotizacion } from '../lib/cotizacion';
 import { waLink } from '../data/empresa';
+import { esMovil } from '../lib/pantalla';
 
 const POR_TANDA = 36;
 const MODELO = '/modelos/cepillo.bin';
-const encuadre = (w, h) => (w > 820
+const encuadre = (w, h) => (!esMovil()
   ? { ppu: Math.min((h - 76) * 0.34, w * 0.118), cx: w * 0.76, cy: 76 + (h - 76) * 0.47 }
   : { ppu: Math.min(w * 0.17, 74), cx: w * 0.63, cy: h - 102 });
 

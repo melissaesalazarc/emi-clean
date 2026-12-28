@@ -7,14 +7,15 @@ import Titulo from '../components/Titulo';
 import { CUBETA } from '../lib/modelos';
 import Sucursales from '../components/Sucursales';
 import { waLink, SALUDO, HORARIO } from '../data/empresa';
+import { esMovil } from '../lib/pantalla';
 
 const MODELO = '/modelos/atomizador.bin';
-const encuadre = (w, h) => (w > 820
+const encuadre = (w, h) => (!esMovil()
   ? { ppu: Math.min((h - 76) * 0.3, w * 0.2), cx: w * 0.8, cy: 76 + (h - 76) * 0.6 }
   : { ppu: Math.min(w * 0.27, 112), cx: w * 0.62, cy: h - 142 });
 
 const encuadreCubeta = (w, h) => {
-  const ppu = Math.min(h * 0.185, w * 0.25);
+  const ppu = Math.min(h * 0.185, w * 0.25, (h - 150) * 0.27);
   return { ppu, cx: w * 0.56, cy: h - ppu * 1.62 };
 };
 

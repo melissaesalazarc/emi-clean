@@ -7,8 +7,9 @@ import Titulo from '../components/Titulo';
 import { SALUDO, waLink } from '../data/empresa';
 import { entra } from '../lib/entra';
 import { CUBETA } from '../lib/modelos';
+import { esMovil } from '../lib/pantalla';
 
-const encuadre = (w, h) => (w > 820
+const encuadre = (w, h) => (!esMovil()
   ? { ppu: Math.min((h - 76) * 0.262, w * 0.17), cx: w * 0.735, cy: 76 + (h - 76) * 0.6 }
   : { ppu: Math.min((h - 60) * 0.252, w * 0.3), cx: w * 0.5, cy: 60 + (h - 60) * 0.62 });
 

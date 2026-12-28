@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useReducedMotion } from 'framer-motion';
 import { montarTrapeador } from '../lib/trapeador3d';
+import { esAcostado, esMovil } from '../lib/pantalla';
 import { SALUDO, sucursales, waLink } from '../data/empresa';
 import { productos } from '../data/productosData';
 
@@ -16,9 +17,20 @@ const datos = [
 ];
 
 // Escala y lugar del trapeador según la pantalla
-const encuadre = (w, h) => (w > 820
-  ? { ppu: Math.min((h - 76) * 0.292, w * 0.17), cx: w / 2, cy: 76 + (h - 76) * 0.6, palo: 5, vaiven: 0.13, incl: 0 }
-  : { ppu: Math.min((h - 66) * 0.168, w * 0.33), cx: w * 0.5, cy: 66 + (h - 66) * (w > 560 ? 0.56 : 0.505), palo: 1.8, vaiven: 0.3, incl: -0.09 });
+const encuadre = (w, h, z) => {
+  if (esMovil()) {
+    // Cabe entre el título y el texto aunque la pantalla sea bajita
+    const techo = z.querySelector('h1').offsetTop + z.querySelector('h1').offsetHeight * 0.86;
+    const piso = z.querySelector('.portada-texto').offsetTop - 14;
+    const ppu = Math.min((h - 66) * 0.168, w * 0.33, (piso - techo) / 3.25);
+    return { ppu, cx: w * 0.5, cy: Math.min(66 + (h - 66) * (w > 560 ? 0.56 : 0.505), piso - ppu * 1.37), palo: 1.8, vaiven: 0.3, incl: -0.09 };
+  }
+  if (esAcostado()) {
+    const ppu = (h - 78) / 3.3;
+    return { ppu, cx: w * 0.76, cy: h - 12 - ppu * 1.37, palo: 1.8, vaiven: 0.2, incl: -0.05 };
+  }
+  return { ppu: Math.min((h - 76) * 0.292, w * 0.17), cx: w / 2, cy: 76 + (h - 76) * 0.6, palo: 5, vaiven: 0.13, incl: 0 };
+};
 
 export default function Portada() {
   const quieto = useReducedMotion();
@@ -32,7 +44,7 @@ export default function Portada() {
     const z = zona.current;
     const etiquetas = datos.map((d) => ({ ...d, el: z.querySelector(`[data-dato=${d.id}]`), linea: z.querySelector(`[data-linea=${d.id}]`) }));
     const alCuadro = (proyecta) => {
-      if (z.clientWidth <= 820) return;
+      if (esMovil() || esAcostado()) return;
       etiquetas.forEach(({ el, linea, punto }) => {
         const [x, y] = proyecta(...punto);
         const izq = el.offsetLeft + el.offsetWidth < x;
@@ -41,7 +53,7 @@ export default function Portada() {
         linea.setAttribute('points', `${ex},${ey} ${ex + (izq ? 34 : -34)},${ey} ${x.toFixed(1)},${y.toFixed(1)}`);
       });
     };
-    montarTrapeador(lienzo.current, { url: MODELO, quieto, encuadre, alCuadro, senal: corta.signal })
+    montarTrapeador(lienzo.current, { url: MODELO, quieto, encuadre: (w, h) => encuadre(w, h, z), alCuadro, senal: corta.signal })
       .then((fin) => { if (corta.signal.aborted) fin(); else { soltar = fin; setListo(true); } })
       .catch((e) => console.error('Trapeador 3D:', e));
     return () => { corta.abort(); soltar(); };

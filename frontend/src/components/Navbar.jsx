@@ -48,7 +48,7 @@ export default function Navbar() {
           ))}
         </nav>
         <button type="button" className="nav-lista" onClick={() => abrirLista(true)}>
-          Mi lista
+          <span><span className="mi">Mi </span>lista</span>
           <span className="cuenta" key={items.length} aria-label={`${items.length} ${items.length === 1 ? 'producto' : 'productos'}`}>{items.length}</span>
         </button>
         <button
