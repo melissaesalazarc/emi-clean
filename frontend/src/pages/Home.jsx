@@ -1,18 +1,12 @@
-import React from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, Navigation, Pagination } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import Footer from '../components/Footer';
-
-// Importar las imágenes y videos
-import baemiL from '../images/home/baemiLogo.webp';
-import baemi from '../videos/baemi_home.mp4';
-import industrias from '../videos/industrias_home.mp4';
-import spray from '../videos/spray_home.mp4';
+import { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import Portada from '../components/Portada';
+import Titulo from '../components/Titulo';
+import Vaho from '../components/Vaho';
+import { destacados } from '../data/empresa';
+import { productos } from '../data/productosData';
+import { entra } from '../lib/entra';
 import marca1 from '../images/home/marca1.webp';
 import marca2 from '../images/home/marca2.webp';
 import marca3 from '../images/home/marca3.webp';
@@ -20,270 +14,93 @@ import marca4 from '../images/home/marca4.webp';
 import marca5 from '../images/home/marca5.webp';
 import marca6 from '../images/home/marca6.webp';
 import marca7 from '../images/home/marca7.webp';
-import articulosLimpieza from '../images/home/articulosLimpieza.webp';
-import lavadoAutomotriz from '../images/home/lavadoAutomotriz.webp';
-import liquidosHogar from '../images/home/liquidosHogar.webp';
-import papel from '../images/home/papel.webp';
-import limpieza from '../images/home/limpieza.webp';
 
-const Home = () => {
-  const navigate = useNavigate();
-  // Configuración del carrusel principal
-  const swiperParams = {
-    modules: [Autoplay, Navigation, Pagination],
-    spaceBetween: 0,
-    centeredSlides: true,
-    loop: true,
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false,
-    },
-    pagination: {
-      clickable: true,
-    },
-    navigation: true,
-  };
+const hacemos = [
+  ['Fabricamos', 'Químicos de limpieza para autos, hogar, industria, hoteles y restaurantes.'],
+  ['Distribuimos', 'Jarcería específica para cada área de trabajo.'],
+  ['Instalamos', 'El equipo que necesitas para tenerlo todo a la mano.'],
+  ['Limpiamos', 'Tus espacios, con servicio propio.'],
+];
+const marcas = [
+  ['Pinol', marca1], ['Fabuloso', marca2], ['Febreze', marca3], ['Cloralex', marca4],
+  ['Zote', marca5], ['Axion', marca6], ['Y más marcas: Lysol, Ajax, Glade y Mr. Músculo', marca7],
+];
+const cuantos = (c) => productos.filter((p) => p.categoria === c).length;
 
-  // Configuración del carrusel de marcas
-  const marcasSwiperParams = {
-    modules: [Autoplay],
-    spaceBetween: 30,
-    slidesPerView: 'auto',
-    loop: true,
-    autoplay: {
-      delay: 2000,
-      disableOnInteraction: false,
-    },
-    breakpoints: {
-      640: { slidesPerView: 3 },
-      768: { slidesPerView: 4 },
-      1024: { slidesPerView: 5 }
-    },
-  };
+/** Avance de 0 a 1 mientras el elemento cruza la pantalla, suavizado. */
+function useCruce(ref, offset = ['start end', 'end start']) {
+  const { scrollYProgress } = useScroll({ target: ref, offset });
+  return useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
+}
 
+function Mural() {
+  const quieto = useReducedMotion();
+  const ref = useRef(null);
+  const v = useCruce(ref, ['start end', 'start 0.25']);
+  const clipPath = useTransform(v, (k) => `inset(${(1 - k) * 12}% ${(1 - k) * 14}% 0% ${(1 - k) * 14}%)`);
+  return <motion.div ref={ref} className="mural-abre" style={quieto ? undefined : { clipPath }}><Vaho /></motion.div>;
+}
+
+function Pieza({ d, n }) {
+  const quieto = useReducedMotion();
+  const ref = useRef(null);
+  const v = useCruce(ref);
+  const y = useTransform(v, [0, 1], [36 + n * 10, -36 - n * 10]);
   return (
-    <div className="min-h-screen bg-[#F0F4F8] flex flex-col">
-  {/* Hero Section con Carrusel de Videos o Imágenes */}
-  <section className="relative h-[70vh] min-h-[500px] max-h-[800px] overflow-hidden">
-    {/* Versión para pantallas grandes: Videos */}
-    <div className="hidden md:block w-full h-full">
-      <Swiper {...swiperParams} className="w-full h-full">
-        <SwiperSlide>
-          <video
-            src={baemi}
-            className="w-full h-full object-cover"
-            autoPlay
-            loop
-            muted
-            playsInline
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <video
-            src={industrias}
-            className="w-full h-full object-cover"
-            autoPlay
-            loop
-            muted
-            playsInline
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <video
-            src={spray}
-            className="w-full h-full object-cover"
-            autoPlay
-            loop
-            muted
-            playsInline
-          />
-        </SwiperSlide>
-      </Swiper>
-    </div>
-
-    {/* Versión para móviles: Solo una imagen fija */}
-    <div className="block md:hidden w-full h-full">
-      <img
-        src={baemiL}
-        alt="Baemi"
-        className="w-full h-full object-cover"
-      />
-    </div>
-
-    {/* Gradiente inferior */}
-    <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#F0F4F8] to-transparent"></div>
-  </section>
-
-
-      {/* Sección de Productos Destacados */}
-      <section className="py-20 px-4 max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-[#087989] mb-4">
-            Nuestros <span className="text-[#178FA8]">Productos Destacados</span>
-          </h2>
-          <p className="text-xl text-[#178FA8] max-w-2xl mx-auto">
-            Calidad, innovación y resultados garantizados. Descubre los productos que marcan la diferencia.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {[
-            {
-              img: lavadoAutomotriz,
-              title: "Lavado Automotriz",
-              description: "Brillo impecable y protección superior para tu vehículo."
-            },
-            {
-              img: liquidosHogar,
-              title: "Líquidos para el Hogar",
-              description: "Limpieza profunda y frescura en cada rincón de tu hogar."
-            },
-            {
-              img: articulosLimpieza,
-              title: "Jarcería",
-              description: "Mantén tu espacio impecable con artículos esenciales."
-            },
-            {
-              img: papel,
-              title: "Papel y Despachadores",
-              description: "Soluciones confiables para el manejo de residuos."
-            }
-          ].map((product, index) => (
-            <motion.div
-              key={index}
-              whileHover={{ y: -10 }}
-              className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
-              onClick={() => navigate(`/products?category=${encodeURIComponent(product.title)}`)}
-
-            >
-              <div className="bg-[#F0F4F8] p-4 rounded-xl mb-4 flex justify-center">
-                <img
-                  src={product.img}
-                  alt={product.title}
-                  className="w-32 h-32 object-contain"
-                />
-              </div>
-              <h3 className="text-xl font-bold text-[#087989] mb-2">{product.title}</h3>
-              <p className="text-gray-700">{product.description}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* Sección de Marcas */}
-      <section className="py-20 bg-[#087989] text-white">
-        <div className="max-w-6xl mx-auto px-4">
-          <h2 className="text-4xl font-bold text-center mb-4">
-            Marcas con las que <span className="text-[#F9D976]">trabajamos</span>
-          </h2>
-          <p className="text-xl text-center mb-12 max-w-3xl mx-auto">
-            Calidad que perdura, innovación que inspira. Productos cuidadosamente seleccionados para brindarte lo mejor.
-          </p>
-
-          <Swiper {...marcasSwiperParams} className="py-8">
-            {[marca1, marca2, marca3, marca4, marca5, marca6, marca7].map((marca, index) => (
-              <SwiperSlide key={index} className="w-auto max-w-[200px]">
-                <div className="bg-white/10 p-6 rounded-2xl backdrop-blur-sm hover:bg-white/20 transition-all duration-300 h-60 flex items-center justify-center">
-                  <img
-                    src={marca}
-                    alt={`Marca ${index + 1}`}
-                    className="max-h-50 object-contain"
-                  />
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </div>
-      </section>
-
-     {/* Sección Sobre Nosotros */}
-<section className="relative py-12 md:py-24 text-white">
-  <div
-    className="relative min-h-[300px] md:h-[500px] flex items-center py-8 md:py-0 justify-center bg-cover bg-center bg-fixed"
-    style={{ backgroundImage: `url(${limpieza})` }}
-  >
-    {/* Overlay para oscurecer la imagen de fondo */}
-    <div className="absolute inset-0 bg-black opacity-40"></div>
-
-    {/* Recuadro con información (animado con Framer Motion) */}
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: 'easeOut' }}
-      viewport={{ once: true }}
-      className="relative z-10 bg-white bg-opacity-90 p-4 mx-4 md:p-8 rounded-xl shadow-2xl w-full max-w-md md:max-w-2xl transform transition-all hover:scale-105 hover:bg-opacity-100"
-    >
-      <h2 className="text-4xl font-bold mb-6 text-[#087989]">
-        Sobre Nosotros
-      </h2>
-      <p className="text-lg mb-8 text-gray-700 text-justify">
-        Fabricamos productos químicos de limpieza para el sector 
-        automotriz, hogar, industrial, hotelero y restaurantero, 
-        distribuimos jarcierías específicas para las diferentes áreas de trabajo, 
-        instalación de equipamiento necesario y servicio de limpieza.
-      </p>
-      <Link
-        to="/about"
-        className="relative inline-flex items-center justify-center 
-                   px-10 py-3 font-bold rounded-full overflow-hidden
-                   text-white hover:text-[#087989]
-                   transition-all duration-500 ease-in-out
-                   shadow-lg hover:shadow-xl shadow-[#178FA850] hover:shadow-[#F9D97660]
-                   hover:scale-105 group"
-        style={{ background: "#178FA8" }}
-      >
-        <span className="relative z-10 flex items-center">
-          Conócenos Más
-          <span className="ml-2 transition-all duration-300 transform group-hover:translate-x-1">
-          </span>
+    <motion.li {...entra(n)} style={{ '--c': d.color }}>
+      <Link ref={ref} to={`/products?category=${encodeURIComponent(d.categoria)}`}>
+        <span className="surtido-foto">
+          <motion.span style={quieto ? undefined : { y }}><img src={`/images/pasillo/${d.pieza}.webp`} alt="" loading="lazy" /></motion.span>
         </span>
-        <span 
-          className="absolute inset-0 z-0 rounded-full 
-                     bg-gradient-to-r from-[#F9D976] to-[#A3D977]
-                     opacity-0 group-hover:opacity-100
-                     transition-opacity duration-500"
-        ></span>
+        <h3>{d.nombre}</h3>
+        <p>{cuantos(d.categoria)} productos</p>
       </Link>
-    </motion.div>
-  </div>
-</section>
+    </motion.li>
+  );
+}
 
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-[#A3D977] to-[#F9D976]">
-        <div className="max-w-4xl mx-auto text-center px-4">
-          <h2 className="text-3xl font-bold mb-8 text-[#087989]">
-            ¿Listo para probar nuestros productos?
-          </h2>
-          <Link
-            to="/contact"
-            className="relative inline-flex items-center justify-center 
-                       px-10 py-4 font-bold rounded-full overflow-hidden
-                       text-white hover:text-[#087989]
-                       transition-all duration-500 ease-in-out
-                       shadow-lg hover:shadow-xl shadow-[#178FA850] hover:shadow-[#F9D97660]
-                       hover:scale-105 group"
-            style={{ background: "#178FA8" }}
-          >
-            <span className="relative z-10 flex items-center">
-              Contáctanos
-              <span className="ml-2 transition-all duration-300 transform group-hover:translate-x-1">
-                →
-              </span>
-            </span>
-            <span 
-              className="absolute inset-0 z-0 rounded-full 
-                         bg-gradient-to-r from-[#F9D976] to-[#A3D977]
-                         opacity-0 group-hover:opacity-100
-                         transition-opacity duration-500"
-            ></span>
-          </Link>
+function Marcas() {
+  return (
+    <section className="linea">
+      <div className="linea-t">
+        <Titulo>También las marcas que ya usas</Titulo>
+        <Link className="enlace" to="/products?category=Productos%20de%20L%C3%ADnea">Ver productos de línea</Link>
+      </div>
+      <ul>
+        {marcas.map(([nombre, foto], n) => (
+          <motion.li key={nombre} {...entra(n % 4)}>
+            <img src={foto} alt={nombre} width="500" height="500" loading="lazy" />
+          </motion.li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export default function Home() {
+  return (
+    <>
+      <Portada />
+
+      <section className="hace">
+        <div className="hace-in">
+          <Titulo>Qué hacemos</Titulo>
+          <dl>
+            {hacemos.map(([v, d], n) => (
+              <motion.div key={v} {...entra(n)}><dt>{v}</dt><dd>{d}</dd></motion.div>
+            ))}
+          </dl>
         </div>
+        <Mural />
       </section>
 
-      {/* Footer */}
-      <Footer />
-    </div>
-  );
-};
+      <section className="surtido">
+        <Titulo>Encuentra lo que te falta</Titulo>
+        <div className="surtido-todo"><Link className="enlace" to="/products">Ver las 22 categorías</Link></div>
+        <ul>{destacados.map((d, n) => <Pieza key={d.categoria} d={d} n={n} />)}</ul>
+      </section>
 
-export default Home;
+      <Marcas />
+    </>
+  );
+}

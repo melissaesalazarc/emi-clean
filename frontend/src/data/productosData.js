@@ -74,7 +74,7 @@ export const productos = [
         nombre: 'Cera Líquida',
         categoria: 'Lavado Automotriz',
         destacado: true,
-        imagen: '/images/autos/desinfectanteFV.webp'
+        imagen: ''
     },
     {
         id: 8,
@@ -227,17 +227,17 @@ export const productos = [
     },
     {
         id: 29,
-        nombre: 'Ácido Muriático"',
+        nombre: 'Ácido Muriático',
         categoria: 'Líquidos para el Hogar',
         destacado: false,
-        imagen: '/images/autos/desinfectanteFV.webp'
+        imagen: ''
     },
     {
         id: 30,
         nombre: 'Sarricida',
         categoria: 'Líquidos para el Hogar',
         destacado: false,
-        imagen: '/images/autos/desinfectanteFV.webp'
+        imagen: ''
     },
     {
         id: 31,
@@ -251,7 +251,7 @@ export const productos = [
         nombre: 'Pinol',
         categoria: 'Líquidos para el Hogar',
         destacado: true,
-        imagen: '/images/autos/pinolB.webp'
+        imagen: '/images/faltantes/pinolB.webp'
     },
     {
         id: 33,
@@ -279,7 +279,7 @@ export const productos = [
         nombre: 'Detergente Tipo Foca',
         categoria: 'Líquidos para el Hogar',
         destacado: true,
-        imagen: '/images/armoatizante_glade.webp'
+        imagen: ''
     },
     {
         id: 37,
@@ -293,7 +293,7 @@ export const productos = [
         nombre: 'Detergente Líquido Tipo Zote',
         categoria: 'Líquidos para el Hogar',
         destacado: false,
-        imagen: '/images/autos/desinfectanteFV.webp'
+        imagen: ''
     },
     {
         id: 39,
@@ -307,7 +307,7 @@ export const productos = [
         nombre: 'Insecticida (arañas, hormigas, cucarachas)',
         categoria: 'Líquidos para el Hogar',
         destacado: true,
-        imagen: '/images/autos/desinfectanteFV.webp'
+        imagen: ''
     },
     {
         id: 41,
@@ -526,7 +526,7 @@ export const productos = [
         nombre: 'Desinfectante Sanitizante Universal',
         categoria: 'Material COVID-19',
         destacado: true,
-        imagen: '/images/covid/.webp'
+        imagen: '/images/faltantes/desinfectanteU.webp'
     },
     {
         id: 72,
@@ -554,7 +554,7 @@ export const productos = [
         nombre: 'Gel Antibacterial',
         categoria: 'Material COVID-19',
         destacado: false,
-        imagen: '/images/covid/.webp'
+        imagen: '/images/faltantes/gelAntibacterial.webp'
     },
     {
         id: 76,
@@ -1292,35 +1292,35 @@ export const productos = [
         nombre: 'Jabón Lavalozas',
         categoria: 'Jarcería',
         destacado: false,
-        imagen: '/images/jarceria/b_madera.webp'
+        imagen: ''
     },
     {
         id: 180,
-        nombre: 'Abrillantaador Lavaloza',
+        nombre: 'Abrillantador Lavaloza',
         categoria: 'Jarcería',
         destacado: false,
-        imagen: '/images/jarceria/b_madera.webp'
+        imagen: ''
     },
     {
         id: 181,
         nombre: 'Desincrustrante de Metales',
         categoria: 'Jarcería',
         destacado: false,
-        imagen: '/images/jarceria/b_madera.webp'
+        imagen: ''
     },
     {
         id: 182,
         nombre: 'Desengrasante para Parrilla Caliente',
         categoria: 'Jarcería',
         destacado: false,
-        imagen: '/images/jarceria/b_madera.webp'
+        imagen: ''
     },
     {
         id: 183,
-        nombre: 'Sanitizante de Superficies y Utensiios de Cocina',
+        nombre: 'Sanitizante de Superficies y Utensilios de Cocina',
         categoria: 'Jarcería',
         destacado: false,
-        imagen: '/images/jarceria/b_madera.webp'
+        imagen: ''
     },
     {
         id: 184,
@@ -1444,8 +1444,8 @@ export const productos = [
     },
     {
         id: 201,
-        nombre: '',
-        categoria: 'Cera Líquida Chemical Guys',
+        nombre: 'Cera Líquida Chemical Guys',
+        categoria: 'Estética Automotriz',
         destacado: false,
         imagen: '/images/autos/ceraCG.webp'
     },
@@ -2577,7 +2577,7 @@ export const productos = [
     },
     {
         id: 364,
-        nombre: 'Árnes Sencillo',
+        nombre: 'Arnés Sencillo',
         categoria: 'Seguridad Industrial',
         destacado: false,
         imagen: '/images/seguridadI/arnes.webp'

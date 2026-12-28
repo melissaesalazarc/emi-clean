@@ -1,110 +1,72 @@
-// src/components/Navbar.jsx
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { navegacion } from '../data/empresa';
+import { useCotizacion } from '../lib/cotizacion';
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+export default function Navbar() {
+  const [abierto, setAbierto] = useState(false);
+  const { pathname } = useLocation();
+  const { items, setAbierto: abrirLista } = useCotizacion();
+
+  useEffect(() => setAbierto(false), [pathname]);
+
+  // Todas las páginas abren sobre teal: ahí el menú toma ese color
+  const [oscura, setOscura] = useState(true);
+  const [bajo, setBajo] = useState(false);
+  useEffect(() => {
+    const ver = () => {
+      setBajo(window.scrollY > 12);
+      const p = document.querySelector('[data-portada]');
+      setOscura((!p || p.getBoundingClientRect().bottom > 80));
+    };
+    ver();
+    window.addEventListener('scroll', ver, { passive: true });
+    return () => window.removeEventListener('scroll', ver);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!abierto) return undefined;
+    const tecla = (e) => e.key === 'Escape' && setAbierto(false);
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', tecla);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', tecla);
+    };
+  }, [abierto]);
 
   return (
-    <nav style={{ backgroundColor: 'var(--turquesa-oscuro)' }} className="p-4">
-      <div className="max-w-6xl mx-auto flex justify-between items-center">
-        {/* Logo */}
-        <Link to="/" style={{ color: 'var(--blanco-puro)' }} className="text-2xl font-bold">
-          Baemi Group
+    <header className={`nav ${oscura && !abierto ? 'nav-oscura' : ''} ${bajo ? 'nav-bajo' : ''}`}>
+      <div className="nav-fila">
+        <Link to="/" className="marca" aria-label="Baemi Group, inicio">
+          <img src="/favicon.svg" alt="" width="44" height="44" />
+          <span><small>Comercializadora</small>BAEMI GROUP</span>
         </Link>
-
-        {/* Menú para desktop */}
-        <ul className="hidden md:flex space-x-8" style={{ color: 'var(--blanco-puro)' }}>
-          <li>
-            <Link to="/" style={{ color: 'var(--blanco-puro)' }} className="hover:text-turquesa-claro">
-              Inicio
-            </Link>
-          </li>
-          <li>
-            <Link to="/about" style={{ color: 'var(--blanco-puro)' }} className="hover:text-turquesa-claro">
-              Acerca de
-            </Link>
-          </li>
-          <li>
-            <Link to="/products" style={{ color: 'var(--blanco-puro)' }} className="hover:text-turquesa-claro">
-              Productos
-            </Link>
-          </li>
-          <li>
-            <Link to="/services" style={{ color: 'var(--blanco-puro)' }} className="hover:text-turquesa-claro">
-              Servicios
-            </Link>
-          </li>
-          <li>
-            <Link to="/contact" style={{ color: 'var(--blanco-puro)' }} className="hover:text-turquesa-claro">
-              Contacto
-            </Link>
-          </li>
-        </ul>
-
-        {/* Botón para móvil */}
+        <nav className="nav-links" aria-label="Principal">
+          {navegacion.map((l) => (
+            <NavLink key={l.to} to={l.to}>{l.label}</NavLink>
+          ))}
+        </nav>
+        <button type="button" className="nav-lista" onClick={() => abrirLista(true)}>
+          Mi lista
+          <span className="cuenta" key={items.length} aria-label={`${items.length} ${items.length === 1 ? 'producto' : 'productos'}`}>{items.length}</span>
+        </button>
         <button
-          onClick={() => setIsOpen(!isOpen)}
-          style={{ color: 'var(--blanco-puro)' }}
-          className="md:hidden focus:outline-none"
+          type="button"
+          className={`hamb ${abierto ? 'on' : ''}`}
+          aria-expanded={abierto}
+          aria-controls="menu-movil"
+          aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'}
+          onClick={() => setAbierto((v) => !v)}
         >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            {isOpen ? (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M6 18L18 6M6 6l12 12"
-              />
-            ) : (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M4 6h16M4 12h16m-7 6h7"
-              />
-            )}
-          </svg>
+          <i /><i />
         </button>
       </div>
-
-      {/* Menú para móvil */}
-      {isOpen && (
-        <ul className="md:hidden mt-4 space-y-2" style={{ color: 'var(--blanco-puro)' }}>
-          <li>
-            <Link to="/" style={{ color: 'var(--blanco-puro)' }} className="block py-2 hover:text-turquesa-claro">
-              Inicio
-            </Link>
-          </li>
-          <li>
-            <Link to="/about" style={{ color: 'var(--blanco-puro)' }} className="block py-2 hover:text-turquesa-claro">
-              Acerca de
-            </Link>
-          </li>
-          <li>
-            <Link to="/products" style={{ color: 'var(--blanco-puro)' }} className="block py-2 hover:text-turquesa-claro">
-              Productos
-            </Link>
-          </li>
-          <li>
-            <Link to="/services" style={{ color: 'var(--blanco-puro)' }} className="block py-2 hover:text-turquesa-claro">
-              Servicios
-            </Link>
-          </li>
-          <li>
-            <Link to="/contact" style={{ color: 'var(--blanco-puro)' }} className="block py-2 hover:text-turquesa-claro">
-              Contacto
-            </Link>
-          </li>
-        </ul>
-      )}
-    </nav>
+      <nav id="menu-movil" className={`menu ${abierto ? 'on' : ''}`} inert={!abierto} aria-label="Menú">
+        {[{ to: '/', label: 'Inicio' }, ...navegacion].map((l) => (
+          <NavLink key={l.to} to={l.to} end>{l.label}</NavLink>
+        ))}
+      </nav>
+    </header>
   );
-};
-
-export default Navbar;
+}

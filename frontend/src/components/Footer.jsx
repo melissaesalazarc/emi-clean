@@ -1,63 +1,40 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
+import { FaWhatsapp } from 'react-icons/fa';
+import { navegacion, sucursales, waLink, SALUDO, HORARIO } from '../data/empresa';
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="bg-[#087989] text-white py-12">
-      <div className="container mx-auto px-4">
-        {/* Sección superior del footer */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-          {/* Columna 1: Logo y descripción */}
-          <div className="space-y-4">
-            <h2 className="text-2x1 font-bold">Comercializadora Baemi Group</h2>
-            <p className="text-sm text-gray-200">
-              Soluciones innovadoras para la limpieza y el mantenimiento de tus espacios.
-            </p>
-          </div>
-
-
-            {/* Columna 2: Contacto */}
-            <div className="space-y-4">
-            <h3 className="text-lg font-semibold">Saltillo República Ote</h3>
-            <ul className="space-y-2">
-              <li className="text-gray-200">Email: baemi.group@gmail.com</li>
-              <li className="text-gray-200">Teléfono: +52 1 844 405 9196</li>
-              <li className="text-gray-200">Quintana Roo 931, República Oriente, 25280 Saltillo, Coah.</li>
-            </ul>
-          </div>
-          {/* Columna 3: Contacto */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-semibold">CDMX</h3>
-            <ul className="space-y-2">
-              <li className="text-gray-200">Email: baemi.mx@gmail.com</li>
-              <li className="text-gray-200">Teléfono: +52 1 844 405 9196</li>
-              <li className="text-gray-200">Calle 22-A, no. 77, Santa Rosa, Alcaldia Gustavo A Madero, CDMX</li>
-            </ul>
-          </div>
-
-         {/* Columna 2: Contacto */}
-         <div className="space-y-4">
-            <h3 className="text-lg font-semibold">Saltillo Tulipanes</h3>
-            <ul className="space-y-2">
-              <li className="text-gray-200">Email: baemi.group@gmail.com</li>
-              <li className="text-gray-200">Teléfono: +52 1 844 405 9196</li>
-              <li className="text-gray-200">Local #16 Plaza Tulipanes (Blvd. Eulalio Gtz y Av. Don Juan Saade Murra)</li>
-            </ul>
-          </div>
+    <footer className="pie">
+      <svg className="pie-ola" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+        <path className="o1" d="M0 70C180 0 330 6 520 60 720 118 880 128 1070 66 1220 18 1340 20 1440 56V160H0Z" />
+        <path className="o2" d="M0 104C200 40 360 52 560 98 760 142 930 140 1110 92 1250 56 1360 60 1440 88V160H0Z" />
+      </svg>
+      <div className="pie-in">
+        <div className="pie-cta">
+          <p className="fuerte">¿Qué vas a dejar limpio?</p>
+          <a className="btn btn-claro" href={waLink(SALUDO)} target="_blank" rel="noopener noreferrer">
+            <FaWhatsapp aria-hidden="true" /> Cotizar por WhatsApp
+          </a>
         </div>
-
-        {/* Línea divisoria */}
-        <div className="border-t border-gray-600 my-6"></div>
-
-        {/* Sección inferior del footer */}
-        <div className="text-center text-gray-300 text-sm">
-          <p>
-            &copy; {new Date().getFullYear()} Baemi Group. Todos los derechos reservados.
-          </p>
+        <div className="pie-suc">
+          <span className="pie-logo" role="img" aria-label="Comercializadora Baemi Group" />
+          {sucursales.map((s) => (
+            <address key={s.id}>
+              <strong>{s.nombre}</strong>
+              <a href={s.mapa} target="_blank" rel="noopener noreferrer">{s.direccion}</a>
+              <a href={`mailto:${s.email}`}>{s.email}</a>
+            </address>
+          ))}
+          <nav aria-label="Pie de página">
+            <strong>Sitio</strong>
+            {navegacion.map((l) => <Link key={l.to} to={l.to}>{l.label}</Link>)}
+          </nav>
+        </div>
+        <div className="pie-fin">
+          <p>© {new Date().getFullYear()} Baemi Group</p>
+          <p>Abierto de {HORARIO}</p>
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}
